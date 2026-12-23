@@ -16,7 +16,7 @@ jobs:
   check:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@v7.0.0
 
       # swift-format ships with Xcode 16+, so no extra install is needed.
       - name: Lint
@@ -24,3 +24,14 @@ jobs:
 
       - name: Build
         run: make build
+
+  # Fails when actions.lock is out of sync with the workflows or a locked
+  # commit no longer verifies upstream. Run `gh actions-lock` locally to fix.
+  verify-lockfile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.0
+        with:
+          persist-credentials: false
+
+      - uses: github/gh-actions-lock@verify/v0.5.1
